@@ -1,6 +1,6 @@
 # Hydra output directories
 outputs/
-mulitrun/
+multirun/
 
 # OS files
 .DS_Store
