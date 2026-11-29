@@ -1,0 +1,14 @@
+# @package hydra.hydra_logging
+# python logging configuration for tasks
+version: 1
+formatters: ${hydra.job_logging.formatters}
+handlers: ${hydra.job_logging.handlers}
+
+root: ${hydra.job_logging.root}
+loggers:
+  hydra:
+    handlers: ${hydra-structlog.dev:[console],[]}
+    propagate: false
+  hydra_plugins: ${.hydra}
+
+disable_existing_loggers: false

@@ -45,6 +45,14 @@ hydra:
         filename: ${hydra.runtime.cwd}/logs/structured.log
 ```
 
+Optionally, add structlog for hydra-logging to properly log exceptions during multirun jobs:
+
+```yaml
+defaults:
+  - override hydra/job_logging=structlog
+  - override hydra/hydra_logging=structlog
+```
+
 ## Defaults
 
 The configuration runs structlog through the standard library logging.
