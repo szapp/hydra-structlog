@@ -91,12 +91,6 @@ handlers:
     class: hydra_structlog.handlers.TqdmStreamHandler
     formatter: console
     stream: ext://sys.stdout
-  file:
-    # Run-local copy of the log
-    class: logging.FileHandler
-    formatter: json
-    filename: ${hydra.runtime.output_dir}/${hydra.job.name}.log
-    encoding: utf-8
   json:
     # Global structured log for monitoring or similar
     class: logging.handlers.RotatingFileHandler
@@ -112,6 +106,6 @@ handlers:
 
 root:
   level: INFO
-  handlers: ${hydra-structlog.dev:[console, file, json],[file, json]}
+  handlers: ${hydra-structlog.dev:[console, json],[json]}
 
 disable_existing_loggers: false
