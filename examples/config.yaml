@@ -4,9 +4,8 @@ defaults:
 hydra:
   job:
     env_set:
-      ENV: ${oc.env:ENV,dev}
-      SERVICE: ${oc.env:SERVICE,test-service}
       VERSION: ${oc.env:VERSION,0.1.0}
+      ENV: ${oc.env:ENV,dev}
 
   # Example customizations (see README.md)
   job_logging:
@@ -21,7 +20,7 @@ hydra:
             # Follow hydra's instantiate syntax
             _target_: structlog.stdlib.add_log_level_number
             _partial_: true
-    handlers:
-      # Change the storage location
-      json:
-        filename: ${hydra.runtime.cwd}/structured.log
+    # handlers:
+    #   # Change the storage location
+    #   json:
+    #     filename: ${hydra.runtime.cwd}/structured.log

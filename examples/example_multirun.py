@@ -28,9 +28,8 @@ def my_app(input_1: FutureDate) -> None:
 
 
 if __name__ == "__main__":
-    os.environ.setdefault("ENV", "dev")
-    os.environ.setdefault("SERVICE", "test-service")
     os.environ.setdefault("VERSION", "0.1.0")
+    os.environ.setdefault("ENV", "dev")
 
     defaults = HydraConf().defaults + [
         {"override job_logging": "structlog"},
