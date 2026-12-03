@@ -42,10 +42,8 @@ formatters:
         _partial_: true
       static_key_adder:
         _target_: hydra_structlog.processors.StaticKeyAdder
-        service: ${oc.select:hydra.job.env_set.SERVICE,${oc.env:SERVICE,null}}
         version: ${oc.select:hydra.job.env_set.VERSION,${oc.env:VERSION,null}}
         env: ${oc.select:hydra.job.env_set.ENV,${oc.env:ENV,dev}}
-        task: ${hydra.job.name}
         runtime_version: ${python_version:micro}
       callsite_parameter_adder:
         _target_: structlog.processors.CallsiteParameterAdder
@@ -96,8 +94,8 @@ handlers:
     class: logging.handlers.RotatingFileHandler
     formatter: json
     level: INFO
-    # Fixed location for all runs
-    filename: ${hydra.runtime.cwd}/structured.log
+    # Fixed location for each task/entrypoint
+    filename: ${hydra.runtime.cwd}/logs/${hydra.job.name}.log
     encoding: utf-8
     # 1024**2 = 1 MB
     maxBytes: 1048576
